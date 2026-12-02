@@ -34,7 +34,7 @@ import SavedListingsPage from '../pages/SavedListingsPage'
 import SellerAccountsPage from '../pages/SellerAccountsPage'
 import { layoutConfig } from '@/src/components/layout/layout.config'
 import TradlyAnalytics from '@/src/components/TradlyAnalytics'
-import TradlyAssistant from '../components/TradlyAssistant'
+import TradlyAssistant from '@/src/components/TradlyAssistant'
 
 function LegacyListingRedirect() {
   const { slug = '' } = useParams<{ slug: string }>()
