@@ -17,6 +17,8 @@ A production-ready foundation for building marketplace apps powered by the [Trad
 | **Variants and bundles** | Product options carry their own price and stock; fixed and mix-and-match bundles use Tradly component, selection and stock endpoints |
 | **Membership programs** | Sellers can publish a `membership` listing; buyers join and continue through payment checkout. Recurring billing must be configured separately in Tradly. |
 | **Booking** | Seller schedule creation, buyer date/time selection, checkout schedule selection, and a booking calendar in the order view |
+| **SEO and agent discovery** | Build-time `robots.txt`, sitemap of public Tradly listings, `llms.txt`, and `agents.md` generated for the storefront domain |
+| **WebMCP** | Read-only product, variants, and stock tools on listing detail pages when a supported browser exposes WebMCP |
 
 ### Booking page routes
 
@@ -62,11 +64,19 @@ VITE_TRADLY_PK_KEY=your-public-key
 VITE_TRADLY_PUBLISHABLE_KEY=your-public-key
 VITE_TRADLY_BASE_URL=https://api.tradly.app
 VITE_TRADLY_ENV=production
+VITE_SITE_URL=https://yourdomain.com
+VITE_SITE_NAME=Your Store Name
 VITE_DEFAULT_CURRENCY=USD
 VITE_DEFAULT_LANGUAGE=en
 ```
 
 Get your domain and public key from the [Tradly Dashboard](https://tradly.app/dashboard).
+
+`pnpm build` creates `dist/robots.txt`, `dist/sitemap.xml`, `dist/llms.txt`, and `dist/agents.md`.
+Set `VITE_SITE_URL` to the actual public storefront URL. The sitemap includes published listings
+read from Tradly during the build, so rebuild after publishing new listings. If Tradly is
+temporarily unavailable, the build still emits the public static routes. WebMCP is experimental
+and browser-gated; ordinary storefront browsing and checkout do not depend on it.
 
 ## End-to-end checks
 

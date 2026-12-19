@@ -35,6 +35,7 @@ import SellerAccountsPage from '../pages/SellerAccountsPage'
 import { layoutConfig } from '@/src/components/layout/layout.config'
 import TradlyAnalytics from '@/src/components/TradlyAnalytics'
 import TradlyAssistant from '@/src/components/TradlyAssistant'
+import { captureFormAttribution } from '@/src/features/forms/form-attribution'
 
 function LegacyListingRedirect() {
   const { slug = '' } = useParams<{ slug: string }>()
@@ -70,6 +71,16 @@ function AppInitializer({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
 
+function FormAttributionCapture() {
+  const location = useLocation()
+
+  useEffect(() => {
+    captureFormAttribution(location.search, window.location.href, document.referrer)
+  }, [location.key, location.search])
+
+  return null
+}
+
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const location = useLocation()
   const isAuthenticated = useAuthSelector(s => s.isAuthenticated)
@@ -80,6 +91,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <BrowserRouter>
+      <FormAttributionCapture />
       <TradlyAnalytics />
       <TradlyAssistant />
       <AppInitializer>

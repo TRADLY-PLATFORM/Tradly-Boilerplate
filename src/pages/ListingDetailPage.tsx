@@ -28,6 +28,7 @@ import { layoutConfig } from "@/src/components/layout/layout.config";
 import { buildHeroExtras, useListingHeroExtras } from "@/src/features/listing-hero/useListingHeroExtras";
 import { Heart, ShoppingCart, Minus, Plus } from "lucide-react";
 import type { AddToCartInput } from "@/types/cart.types";
+import ProductWebMcpTools from "@/src/features/agentic-commerce/ProductWebMcpTools";
 
 // @sky:token-only — this page is data/logic-bound (branches on orderType, listing.*, handlers).
 // Personalization re-skins it via design tokens only; it has no @sky:design zone. DO NOT rewrite structurally.
@@ -373,6 +374,7 @@ export default function ListingDetailPage() {
 
 	return (
 		<Layout>
+			<ProductWebMcpTools listing={listing} variants={variants} />
 			{toast && <Toast msg={toast} />}
 
 			{/* Clear cart modal */}

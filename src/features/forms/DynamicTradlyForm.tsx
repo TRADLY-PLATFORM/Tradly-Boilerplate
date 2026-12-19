@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAuthSelector } from '@/state/auth/selectors'
 import { useGetFormDetailQuery, useSubmitFormMutation } from '@/state/forms/api'
 import { locale } from '@/src/components/layout/locale'
+import { getFormSubmissionMetadata } from './form-attribution'
 
 type Field = Record<string, unknown>
 const asRecord = (value: unknown): Field => value && typeof value === 'object' ? value as Field : {}
@@ -50,7 +51,13 @@ export default function DynamicTradlyForm({ formId }: { formId: number | string 
       const submitted = values.getAll(name)
       return [{ attribute_id: id as string | number, values: submitted.length > 1 ? submitted : (submitted[0] ?? '') }]
     })
-    const result = await submitForm({ formId: submissionId, input: { attribute_values } })
+    const result = await submitForm({
+      formId: submissionId,
+      input: {
+        attribute_values,
+        metadata: getFormSubmissionMetadata(window.location.href),
+      },
+    })
     if ('error' in result) {
       const failure = result.error as { status?: string | number; error?: string }
       const authFailure = String(failure.status) === '401' || /401|unauthori[sz]ed/i.test(failure.error ?? '')

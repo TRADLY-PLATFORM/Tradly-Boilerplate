@@ -252,3 +252,27 @@ back in `index.html`. No tenant id means no tracker. The tracker itself reports 
 `src/lib/analytics.ts` adds `identifyAnalyticsUser` (`tenant:<id>:user:<id>`), `trackEvent`, and the commerce events `listing_view`,
 `checkout_started` and `purchase_completed` (already called from the listing, checkout and thank-you pages). For a new kind of
 conversion (a booking, an enquiry) call `trackEvent('name', { ... })`. These calls never throw.
+
+## SEO and agent discovery files
+
+`pnpm build` generates `dist/robots.txt`, `dist/sitemap.xml`, `dist/llms.txt`, and
+`dist/agents.md` after the Vite build. Set `VITE_SITE_URL` to the public canonical website
+origin and `VITE_SITE_NAME` to the storefront name in the deployment environment. If no valid
+site URL is configured, the build still succeeds, but generated absolute links and the sitemap
+directive in robots.txt are omitted. The sitemap uses the public Tradly listings endpoint and
+the tenant's publishable key; API failure falls back to the public static routes and must not
+break the build. Rebuild after publishing listings so the static sitemap includes them.
+
+Keep private account, cart, checkout, payment, orders, and seller-management paths out of the
+sitemap and disallowed in robots.txt. Do not expose auth tokens or private API values in generated
+discovery files. Update `scripts/seo-files.mjs` when public route paths change.
+
+## WebMCP commerce tools
+
+Product pages use Chrome's `use-webmcp-tool` React hook to expose read-only
+`tradly_get_current_product`, `tradly_get_current_product_variants`, and
+`tradly_get_current_product_availability` tools when the browser supports WebMCP. Keep tool
+registration scoped to the mounted listing page and mark merchant-controlled response data as
+untrusted. These tools report the current page's product and stock snapshot; they must not
+reserve stock, mutate carts, submit checkout, or claim a purchase. WebMCP is experimental and
+feature-gated in browsers, so the ordinary storefront must work when it is unavailable.
