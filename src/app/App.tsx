@@ -35,6 +35,7 @@ import SellerAccountsPage from '../pages/SellerAccountsPage'
 import { layoutConfig } from '@/src/components/layout/layout.config'
 import TradlyAnalytics from '@/src/components/TradlyAnalytics'
 import TradlyAssistant from '@/src/components/TradlyAssistant'
+import NotFoundPage from '../pages/NotFoundPage'
 import { captureFormAttribution } from '@/src/features/forms/form-attribution'
 
 function LegacyListingRedirect() {
@@ -138,7 +139,7 @@ export default function App() {
           <Route path="/booking/orders/:id" element={<ProtectedRoute><BookingOrderPage /></ProtectedRoute>} />
           <Route path="/rental/orders/:id" element={<ProtectedRoute><RentalOrderPage /></ProtectedRoute>} />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </AppInitializer>
     </BrowserRouter>

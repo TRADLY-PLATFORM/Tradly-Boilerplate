@@ -17,7 +17,7 @@ A production-ready foundation for building marketplace apps powered by the [Trad
 | **Variants and bundles** | Product options carry their own price and stock; fixed and mix-and-match bundles use Tradly component, selection and stock endpoints |
 | **Membership programs** | Sellers can publish a `membership` listing; buyers join and continue through payment checkout. Recurring billing must be configured separately in Tradly. |
 | **Booking** | Seller schedule creation, buyer date/time selection, checkout schedule selection, and a booking calendar in the order view |
-| **SEO and agent discovery** | Build-time `robots.txt`, sitemap of public Tradly listings, `llms.txt`, and `agents.md` generated for the storefront domain |
+| **SEO and agent discovery** | Build-time `robots.txt`, sitemap of public Tradly listings, `llms.txt`, `agents.md` and prerendered listing pages with `Product` data, generated for the storefront domain |
 | **WebMCP** | Read-only product, variants, and stock tools on listing detail pages when a supported browser exposes WebMCP |
 
 ### Booking page routes
@@ -77,6 +77,10 @@ Set `VITE_SITE_URL` to the actual public storefront URL. The sitemap includes pu
 read from Tradly during the build, so rebuild after publishing new listings. If Tradly is
 temporarily unavailable, the build still emits the public static routes. WebMCP is experimental
 and browser-gated; ordinary storefront browsing and checkout do not depend on it.
+
+The build also prerenders a static page for every public listing (`dist/l/<slug>`), with `Product` structured data, so ChatGPT's
+and other non-JavaScript crawlers can read it. See "Search and ChatGPT readiness" in `AGENTS.md` for the options and the hosting
+rewrite the clean URLs need. Run `pnpm test:seo` for the generator's tests.
 
 ## End-to-end checks
 

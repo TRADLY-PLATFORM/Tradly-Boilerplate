@@ -16,6 +16,7 @@
     "preview": "vite preview",
     "type-check": "tsc --noEmit",
     "test:e2e": "e2e run",
+    "test:seo": "node --test tests/seo-files.test.mjs",
     "test:api": "node --experimental-strip-types --test tests/api-response.test.mjs"
   },
   "dependencies": {

@@ -29,6 +29,7 @@ import { buildHeroExtras, useListingHeroExtras } from "@/src/features/listing-he
 import { Heart, ShoppingCart, Minus, Plus } from "lucide-react";
 import type { AddToCartInput } from "@/types/cart.types";
 import ProductWebMcpTools from "@/src/features/agentic-commerce/ProductWebMcpTools";
+import { useListingSeo } from "@/src/features/seo/useListingSeo";
 
 // @sky:token-only — this page is data/logic-bound (branches on orderType, listing.*, handlers).
 // Personalization re-skins it via design tokens only; it has no @sky:design zone. DO NOT rewrite structurally.
@@ -101,6 +102,7 @@ export default function ListingDetailPage() {
 		setSelectedBundleIds([]);
 		setSelectedQty(1);
 	}, [listingId]);
+	useListingSeo(data?.listing, isError && !isLoading);
 
 	if (isLoading) {
 		return (

@@ -61,6 +61,8 @@ export const locale = {
     yourContribution: 'Your contribution',
     enterAmount: 'Enter amount',
     listingNotFound: 'Listing not found.',
+    pageNotFound: 'Page not found',
+    pageNotFoundBody: 'This address does not exist or has moved. Head back to the store to keep browsing.',
     rental: 'Rental',
     policies: 'Policies',
     workshopsPickDate: 'See dates',
