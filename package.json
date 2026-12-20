@@ -12,10 +12,11 @@
   "description": "Tradly Master Boilerplate — foundation for building Tradly-powered marketplaces",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/generate-seo-files.mjs",
     "preview": "vite preview",
     "type-check": "tsc --noEmit",
     "test:e2e": "e2e run",
+    "test:seo": "node --test tests/seo-files.test.mjs",
     "test:api": "node --experimental-strip-types --test tests/api-response.test.mjs"
   },
   "dependencies": {
@@ -36,18 +37,20 @@
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^3.4.17",
     "tailwindcss-animate": "^1.0.7",
-    "tradly": "^1.2.15"
+    "tradly": "^1.2.15",
+    "use-webmcp-tool": "^0.4.0"
   },
   "devDependencies": {
+    "@e2e-dev/web": "0.12.0",
     "@types/node": "^20.0.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@types/redux-persist": "^4.3.1",
     "@vitejs/plugin-react": "^4.7.0",
     "@vitejs/plugin-react-swc": "^4.3.1",
-    "@e2e-dev/web": "0.12.0",
     "e2e": "0.17.0",
     "typescript": "5.5.4",
-    "vite": "^5.4.21"
+    "vite": "^5.4.21",
+    "webmcp-types": "^0.1.11"
   }
 }

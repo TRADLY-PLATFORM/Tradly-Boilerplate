@@ -15,6 +15,7 @@ layout when a generated marketplace needs them.
 | `home/HomeMarketplaceSections` | Stable homepage composition of the feed and discovery sections. | Homepage |
 | `preferences/TenantPreferences` | Select tenant-supported language and currency for Tradly data requests, plus a saved default country for forms. | Account page |
 | `pages/RentalOrderPage` | Dedicated rental reservation summary with order status, reference, room variant, dates, units and deposit. | Protected `/rental/orders/:id` |
+| `agentic-commerce/ProductWebMcpTools` | Expose read-only current listing, variants and stock snapshot to compatible WebMCP browser agents. | Listing detail |
 
 ## Account and saved-listing pages
 

@@ -10,13 +10,25 @@ test('visitor can open and submit a Tradly form using its returned attribute IDs
     submitted = JSON.parse(route.request.postData ?? '{}')
     await route.fulfill({ json: { status: true, data: { submission: { id: 501 } } } })
   })
-  await app.open('/forms')
+  await app.open('/forms?utm_source=google&utm_medium=cpc&utm_campaign=winter-sale&utm_term=hotel&utm_content=search-ad')
   await screen.getByRole('link', 'Contact us Send a note').tap()
   await expect(browser).toHaveURL('/forms/contact')
   await screen.getByLabel('Your message').fill('Please contact me')
   await screen.getByRole('button', 'Submit').tap()
   await expect(screen.getByText('Your response was submitted.')).toBeVisible()
-  expect(submitted).toEqual({ attribute_values: [{ attribute_id: 9, values: 'Please contact me' }] })
+  expect(submitted.attribute_values).toEqual([{ attribute_id: 9, values: 'Please contact me' }])
+  expect(submitted.metadata).toMatchObject({
+    utm_source: 'google',
+    utm_medium: 'cpc',
+    utm_campaign: 'winter-sale',
+    utm_term: 'hotel',
+    utm_content: 'search-ad',
+    source: 'google',
+    page_url: expect.stringContaining('/forms/contact'),
+    landing_page_url: expect.stringContaining('utm_campaign=winter-sale'),
+    capture_time: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/),
+  })
+  expect(submitted.metadata).toHaveProperty('referrer')
 })
 
 test('homepage renders Tradly feeds, tags, collections and promotions', async ({ app, browser, screen }) => {

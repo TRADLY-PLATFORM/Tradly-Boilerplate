@@ -112,6 +112,33 @@ tenant id is its analytics project. Do not hard-code a project id or put the tra
 `index.html`. For a new kind of conversion call `trackEvent('name', { ... })` from
 `src/lib/analytics.ts`; these calls never throw. Details: `docs/agent-notes/analytics.md`.
 
+## SEO and agent discovery files
+
+`pnpm build` generates `dist/robots.txt`, `dist/sitemap.xml`, `dist/llms.txt`, and
+`dist/agents.md` after the Vite build. Set `VITE_SITE_URL` to the public canonical website
+origin and `VITE_SITE_NAME` to the storefront name in the deployment environment. If no valid
+site URL is configured, the build still succeeds, but generated absolute links and the sitemap
+directive in robots.txt are omitted. The sitemap uses the public Tradly listings endpoint and
+the tenant's publishable key; API failure falls back to the public static routes and must not
+break the build. Rebuild after publishing listings so the static sitemap includes them.
+
+Keep private account, cart, checkout, payment, orders, and seller-management paths out of the
+sitemap and disallowed in robots.txt. Do not expose auth tokens or private API values in generated
+discovery files. Update `scripts/seo-files.mjs` when public route paths change.
+
+ChatGPT and other AI crawlers do not run JavaScript, so the build also prerenders listing pages and writes
+`robots.txt` groups for them. Rules and how to check: `docs/agent-notes/seo-chatgpt.md`.
+
+## WebMCP commerce tools
+
+Product pages use Chrome's `use-webmcp-tool` React hook to expose read-only
+`tradly_get_current_product`, `tradly_get_current_product_variants`, and
+`tradly_get_current_product_availability` tools when the browser supports WebMCP. Keep tool
+registration scoped to the mounted listing page and mark merchant-controlled response data as
+untrusted. These tools report the current page's product and stock snapshot; they must not
+reserve stock, mutate carts, submit checkout, or claim a purchase. WebMCP is experimental and
+feature-gated in browsers, so the ordinary storefront must work when it is unavailable.
+
 ## Reference notes (read one only when you work on that area)
 
 - `docs/agent-notes/new-endpoints.md`: calling an endpoint the repo does not wrap yet
@@ -119,3 +146,4 @@ tenant id is its analytics project. Do not hard-code a project id or put the tra
 - `docs/agent-notes/forms.md`: how Tradly forms work end to end
 - `docs/agent-notes/feature-safety.md`: the full list of regeneration contracts and reusable components
 - `docs/agent-notes/analytics.md`: the tracker and commerce events
+- `docs/agent-notes/seo-chatgpt.md`: prerendered listing pages, AI crawler rules in robots.txt, host rewrite, `pnpm test:seo`
