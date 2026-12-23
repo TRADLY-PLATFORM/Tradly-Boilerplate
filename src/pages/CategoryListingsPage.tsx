@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { categorySlug } from '@/src/lib/slugs'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useGetCategoryBySlugQuery, useGetCategoryListingsQuery } from '@/state/categories/api'
 import { useLikeListingMutation, useUnlikeListingMutation } from '@/state/listing/api'
@@ -8,9 +9,7 @@ import { Button } from '@/src/components/ui/button'
 import { Badge } from '@/src/components/ui/badge'
 import { Heart } from 'lucide-react'
 
-function getCategorySlug(category: { id: string | number; name: string; slug?: string }): string {
-  return category.slug ?? `${category.id}-${String(category.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`
-}
+const getCategorySlug = categorySlug
 
 function Toast({ msg }: { msg: string }) {
   return (

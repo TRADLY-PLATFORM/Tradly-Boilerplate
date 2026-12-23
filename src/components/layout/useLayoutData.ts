@@ -1,6 +1,7 @@
 // Platform code: all header/footer logic lives here (auth, cart, navigation).
 // Header.tsx and Footer.tsx are design-only and must read everything from LayoutData.
 import { policies } from '@/src/features/policies/policies'
+import { categorySlug } from '@/src/lib/slugs'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
@@ -69,7 +70,7 @@ export function useLayoutData(brandName: string): LayoutData {
   const { data: categoriesData } = useGetCategoriesQuery({ page: 1, limit: 12 })
   const categoryLinks: NavLink[] = (categoriesData?.categories ?? []).map((cat: Category) => ({
     label: cat.name,
-    to: `/lc/${cat.slug ?? `${cat.id}-${String(cat.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`}`,
+    to: `/lc/${categorySlug(cat)}`,
   }))
 
   const navLinks: NavLink[] = [{ label: locale.labels.home, to: '/' }]

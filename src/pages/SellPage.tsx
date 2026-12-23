@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import { listingSlug } from '@/src/lib/slugs'
 import { Link, useNavigate } from 'react-router-dom'
 import { ImagePlus, LoaderCircle, Trash2 } from 'lucide-react'
 import Layout from '../components/Layout'
@@ -298,7 +299,7 @@ export default function SellPage() {
     setSuccess('Your listing is live.')
     const listing = result.data.listing
     if (listing?.id && orderType === 'bundle') {
-      setPublishedListing({ id: listing.id, slug: listing.slug ?? String(listing.id) })
+      setPublishedListing({ id: listing.id, slug: listingSlug(listing) })
       for (const [index, componentId] of bundleComponentIds.entries()) {
         const input = { listingId: listing.id, componentListingId: Number(componentId), orderBy: index }
         const bundleResult = bundleMode === 'mix_match'
@@ -309,11 +310,11 @@ export default function SellPage() {
           return
         }
       }
-      navigate(`/l/${listing.slug ?? listing.id}`)
+      navigate(`/l/${listingSlug(listing)}`)
       return
     }
     if (listing?.id && supportsVariants && variantTypeId && variantValueIds.length) {
-      setPublishedListing({ id: listing.id, slug: listing.slug ?? String(listing.id) })
+      setPublishedListing({ id: listing.id, slug: listingSlug(listing) })
       for (const valueId of variantValueIds) {
         const value = variantValues.find(item => String(item.id) === valueId)
         const variantResult = await createListingVariant({
@@ -334,12 +335,12 @@ export default function SellPage() {
         }
       }
       if (orderType === 'listings') {
-        navigate(`/l/${listing.slug ?? listing.id}`)
+        navigate(`/l/${listingSlug(listing)}`)
         return
       }
     }
     if (needsSchedule && listing?.id) {
-      setPublishedListing({ id: listing.id, slug: listing.slug ?? String(listing.id) })
+      setPublishedListing({ id: listing.id, slug: listingSlug(listing) })
       const scheduleResult = await createSchedule({
         listingId: listing.id,
         schedules: [{
@@ -358,11 +359,11 @@ export default function SellPage() {
         setError(`Your listing was created, but its booking availability could not be saved: ${errorMessage(scheduleResult.error, 'Please try again later.')}`)
         return
       }
-      navigate(`/l/${listing.slug ?? listing.id}`)
+      navigate(`/l/${listingSlug(listing)}`)
       return
     }
     if (orderType === 'rental' && listing?.id) {
-      setPublishedListing({ id: listing.id, slug: listing.slug ?? String(listing.id) })
+      setPublishedListing({ id: listing.id, slug: listingSlug(listing) })
       const settingsResult = await createRentalSettings({
         listing_id: listing.id,
         rate_unit: rentalRateUnit,
@@ -378,7 +379,7 @@ export default function SellPage() {
         setError(`Your listing was created, but rental settings could not be saved: ${errorMessage(settingsResult.error, 'Please try again later.')}`)
         return
       }
-      navigate(`/l/${listing.slug ?? listing.id}`)
+      navigate(`/l/${listingSlug(listing)}`)
       return
     }
     if (listing?.slug) navigate(`/l/${listing.slug}`)

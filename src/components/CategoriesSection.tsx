@@ -1,10 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom'
+import { categorySlug } from '@/src/lib/slugs'
 import { useGetCategoriesQuery } from '@/state/categories/api'
 import type { Category } from '@/types/category.types'
-
-function categorySlug(cat: Category): string {
-  return cat.slug ?? `${cat.id}-${String(cat.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`
-}
 
 interface CategoriesSectionProps {
   /** Max number of categories to show (default 12) */

@@ -1,4 +1,5 @@
 import { useGetListingLikesQuery, useUnlikeListingMutation } from '@/state/listing/api'
+import { listingSlug } from '@/src/lib/slugs'
 import Layout from '../components/Layout'
 import { Button } from '@/src/components/ui/button'
 import { Heart, Trash2 } from 'lucide-react'
@@ -24,7 +25,7 @@ function toSavedListing(row: ListingLike): SavedListing | null {
   if (!Number.isFinite(id) || id <= 0) return null
   return {
     id,
-    slug: String(listing.slug ?? id),
+    slug: listingSlug({ id, slug: listing.slug }),
     title: String(listing.title ?? locale.labels.listingNotFound),
     images: Array.isArray(listing.images) ? listing.images.filter((image: unknown): image is string => typeof image === 'string') : [],
     accountName: String(listing.account?.name ?? locale.labels.unknownSeller),
