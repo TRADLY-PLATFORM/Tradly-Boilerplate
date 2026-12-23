@@ -505,7 +505,7 @@ export default function SellPage() {
               {uploadState.isLoading && <p className="text-xs text-muted-foreground">Uploading photos…</p>}
             </div>
             <Button type="submit" disabled={listingState.isLoading || scheduleState.isLoading || rentalState.isLoading || bundleItemState.isLoading || bundlePoolState.isLoading || variantState.isLoading || !!publishedListing || uploadState.isLoading || files.length > 0} className="btn-hero w-full sm:w-auto">{listingState.isLoading ? 'Publishing…' : scheduleState.isLoading || rentalState.isLoading || bundleItemState.isLoading || bundlePoolState.isLoading || variantState.isLoading ? 'Saving listing options…' : 'Publish listing'}</Button>
-            {publishedListing && <p className="text-sm text-muted-foreground">Listing created. <Link className="text-coffee-accent underline" to={`/l/${publishedListing.slug}`}>View listing</Link> or <Link className="text-coffee-accent underline" to={`${orderType === 'rental' ? '/rental' : needsSchedule ? '/booking' : '/listing'}/${publishedListing.slug}`}>{orderType === 'rental' ? locale.labels.rental : needsSchedule ? 'open booking page' : 'open listing page'}</Link>.</p>}
+            {publishedListing && <p className="text-sm text-muted-foreground">Listing created. <Link className="text-coffee-accent underline" to={`/l/${publishedListing.slug || publishedListing.id}`}>View listing</Link> or <Link className="text-coffee-accent underline" to={`${orderType === 'rental' ? '/rental' : needsSchedule ? '/booking' : '/listing'}/${publishedListing.slug}`}>{orderType === 'rental' ? locale.labels.rental : needsSchedule ? 'open booking page' : 'open listing page'}</Link>.</p>}
           </form>
         )}
       </div>
