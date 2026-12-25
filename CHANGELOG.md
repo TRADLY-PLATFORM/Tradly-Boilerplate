@@ -12,6 +12,9 @@ Each entry says which folders changed and whether you need to act:
 
 ## Unreleased
 
+### Motion and 3D packages
+- Added `motion`, `three` and `@react-three/fiber` (8.x, React 18), with rules for when and how to use them in `AGENTS.md`. Action: none; no page imports them yet, so existing pages build as before. Existing projects can run `pnpm add motion three @react-three/fiber@^8`.
+
 ### Changed
 - `src/components/Layout.tsx` is now a thin shell. Header and footer logic (auth, cart count, nav links, sign-out, mobile menu) moved to `src/components/layout/useLayoutData.ts`; `layout/Header.tsx` and `layout/Footer.tsx` are design-only and read everything from a `data: LayoutData` prop. Which links appear is set in `layout/layout.config.ts`. Action: none for new projects. If you edited `Layout.tsx`, move your markup into `layout/Header.tsx` / `layout/Footer.tsx`.
 

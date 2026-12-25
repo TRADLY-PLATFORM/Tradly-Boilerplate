@@ -69,6 +69,18 @@ Shopper and seller endpoints work from here. Admin-only operations (tenant setti
 inventory operations, commission definitions) belong in the Tradly dashboard. Tell the user that
 instead of building a page that will get 401/403.
 
+## Motion and 3D
+
+`motion` (import from `motion/react`), `three` and `@react-three/fiber` (version 8, React 18) are installed. Use them on the
+homepage when they suit the business or the owner asks; a plain page is better than decoration that slows buying.
+- Default to light motion: a fade or slide as sections appear, a hover lift on cards. One effect per section.
+- 3D only when the product gains from it (design, tech, games, events) or the owner asks. At most one scene per page.
+- Load 3D with `React.lazy` + `Suspense` in its own file, so `three` is never in the first download. Show a static image or
+  gradient as the fallback, and also when WebGL is missing or the screen is small.
+- Honour reduced motion (`useReducedMotion` from `motion/react`): no movement, static 3D or the fallback.
+- Text, prices and buttons stay ordinary HTML, readable and clickable before any animation or 3D has loaded.
+- Do not add model or texture files you do not have; build shapes in code or use the store's own images.
+
 ## Layout and regeneration rules
 
 Sky Builder rewrites `src/pages/HomePage.tsx`, `src/index.css`, `src/components/layout/Header.tsx`,
