@@ -12,6 +12,9 @@ Each entry says which folders changed and whether you need to act:
 
 ## Unreleased
 
+### Bright hero and pages from layers
+- The default homepage has a new hero (`components/motion/HeroStage.tsx`: headline word by word, products floating around it) and a bright palette. A layer of type `page` is now shown at `/p/<slug>` and linked in the footer (`about-us` also in the header). Action: none; `pnpm add dompurify` if you copy the page code.
+
 ### Homepage motion
 - Added `src/components/motion/Effects.tsx` (`Entrance`, `Reveal`, `LiftCard`) and used them on the homepage: the hero rises in line by line, sections and product cards rise in on scroll, cards lift on hover. Still for visitors who ask for reduced motion. Action: none; optional site code.
 

@@ -9,33 +9,33 @@
 @layer base {
   :root {
     /* @sky:slot palette — colour tokens (HSL triples) */
-    --background: 30 15% 97%;
-    --foreground: 25 35% 15%;
-    --card: 30 20% 95%;
-    --card-foreground: 25 35% 15%;
-    --popover: 30 15% 97%;
-    --popover-foreground: 25 35% 15%;
-    --coffee-primary: 25 45% 25%;
-    --coffee-primary-foreground: 30 15% 97%;
-    --coffee-secondary: 28 25% 85%;
-    --coffee-secondary-foreground: 25 35% 15%;
-    --coffee-accent: 20 55% 35%;
-    --coffee-accent-foreground: 30 15% 97%;
-    --coffee-warm: 35 35% 75%;
-    --coffee-warm-foreground: 25 35% 15%;
+    --background: 0 0% 100%;
+    --foreground: 256 60% 14%;
+    --card: 255 100% 98%;
+    --card-foreground: 256 60% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 256 60% 14%;
+    --coffee-primary: 256 100% 56%;
+    --coffee-primary-foreground: 0 0% 100%;
+    --coffee-secondary: 53 100% 80%;
+    --coffee-secondary-foreground: 256 60% 14%;
+    --coffee-accent: 335 100% 48%;
+    --coffee-accent-foreground: 0 0% 100%;
+    --coffee-warm: 53 100% 55%;
+    --coffee-warm-foreground: 256 60% 14%;
     --primary: var(--coffee-primary);
     --primary-foreground: var(--coffee-primary-foreground);
     --secondary: var(--coffee-secondary);
     --secondary-foreground: var(--coffee-secondary-foreground);
     --accent: var(--coffee-accent);
     --accent-foreground: var(--coffee-accent-foreground);
-    --muted: 30 20% 92%;
-    --muted-foreground: 25 25% 42%;
+    --muted: 255 100% 96%;
+    --muted-foreground: 256 22% 40%;
     --destructive: 0 65% 50%;
     --destructive-foreground: 30 15% 97%;
-    --border: 28 20% 88%;
-    --input: 28 20% 88%;
-    --ring: 25 45% 25%;
+    --border: 256 80% 90%;
+    --input: 256 80% 90%;
+    --ring: 256 100% 56%;
     --radius: 0.75rem;
     /* @sky:slot-end */
   }

@@ -29,6 +29,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.13",
+    "dompurify": "^3.5.2",
     "lucide-react": "^1.22.0",
     "motion": "^15.0.3",
     "react": "^18.3.1",

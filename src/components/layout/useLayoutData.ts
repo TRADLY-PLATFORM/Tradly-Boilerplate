@@ -1,6 +1,7 @@
 // Platform code: all header/footer logic lives here (auth, cart, navigation).
 // Header.tsx and Footer.tsx are design-only and must read everything from LayoutData.
 import { policies } from '@/src/features/policies/policies'
+import { usePageLayers } from '@/src/features/pages/usePageLayers'
 import { categorySlug } from '@/src/lib/slugs'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -67,6 +68,7 @@ export function useLayoutData(brandName: string): LayoutData {
   const dispatch = useDispatch<AppDispatch>()
   const navigate = useNavigate()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const pages = usePageLayers()
   const { data: categoriesData } = useGetCategoriesQuery({ page: 1, limit: 12 })
   const categoryLinks: NavLink[] = (categoriesData?.categories ?? []).map((cat: Category) => ({
     label: cat.name,
@@ -74,6 +76,8 @@ export function useLayoutData(brandName: string): LayoutData {
   }))
 
   const navLinks: NavLink[] = [{ label: locale.labels.home, to: '/' }]
+  const pageLinks: NavLink[] = pages.map(page => ({ label: page.title, to: `/p/${page.slug}` }))
+  navLinks.push(...pageLinks.filter(link => link.to === '/p/about-us'))
   navLinks.push({
     label: locale.labels.sell,
     to: isAuthenticated ? '/sell' : '/sign-in?next=%2Fsell',
@@ -106,6 +110,7 @@ export function useLayoutData(brandName: string): LayoutData {
 
   const footerLinkGroups: FooterLinkGroup[] = [{ title: locale.labels.quickLinks, links: quickLinks }]
   if (accountLinks.length > 0) footerLinkGroups.push({ title: locale.labels.account, links: accountLinks })
+  if (pageLinks.length > 0) footerLinkGroups[0].links.push(...pageLinks)
   footerLinkGroups.push({ title: locale.labels.policies, links: policies.map(policy => ({ label: policy.title, to: `/policy/${policy.slug}` })) })
 
   return {

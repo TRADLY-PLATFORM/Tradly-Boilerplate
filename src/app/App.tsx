@@ -28,6 +28,7 @@ import PolicyPage from '@/src/pages/PolicyPage'
 import WatchPage from '@/src/pages/WatchPage'
 import SellerPage from '@/src/pages/SellerPage'
 import ContactPage from '../pages/ContactPage'
+import LayerPage from '../pages/LayerPage'
 import CollectionPage from '../pages/CollectionPage'
 import DonationsPage from '../pages/DonationsPage'
 import SavedListingsPage from '../pages/SavedListingsPage'
@@ -114,6 +115,7 @@ export default function App() {
           <Route path="/rental/:slug" element={<LegacyListingRedirect />} />
           <Route path="/lc/:slug" element={<CategoryListingsPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/p/:slug" element={<LayerPage />} />
           <Route path="/policy/:slug" element={<PolicyPage />} />
           <Route path="/watch/:slug" element={<WatchPage />} />
           <Route path="/s/:id" element={<SellerPage />} />

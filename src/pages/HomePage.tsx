@@ -26,6 +26,7 @@ import MediaGrid from "../components/MediaGrid";
 import MediaCard from "../components/MediaCard";
 import PackagesSection from "../components/PackagesSection";
 import { Entrance, LiftCard, Reveal } from "../components/motion/Effects";
+import { HeroFloats, HeroTitle } from "../components/motion/HeroStage";
 import HomeMarketplaceSections from "@/src/features/home/HomeMarketplaceSections";
 
 /** How far "Near me" looks, in kilometres (Tradly's `max_distance`). */
@@ -210,21 +211,21 @@ export default function HomePage() {
   return (
     <Layout className="py-8">
       {/* Hero strip */}
-      <div className={/* @sky:slot hero-class — the hero container: background, padding, shape and alignment (a grid here puts the copy and hero-aside side by side) */ "gradient-warm relative overflow-hidden rounded-2xl px-8 py-10 mb-10 text-center" /* @sky:slot-end */}>
+      <div className={/* @sky:slot hero-class — the hero container: background, padding, shape and alignment (a grid here puts the copy and hero-aside side by side) */ "relative mb-10 flex min-h-[34rem] flex-col items-center justify-center overflow-hidden rounded-3xl bg-[var(--hero-bg,#5b21ff)] px-6 py-32 text-center text-[var(--hero-ink,#ffffff)] md:min-h-[40rem] md:py-16" /* @sky:slot-end */}>
         {/* @sky:slot hero-media — optional moving background for the hero: <HeroMedia /> (video or WebGL2 animation) */}
         {/* @sky:slot-end */}
-        <div className={/* @sky:slot hero-inner-class — the copy column */ "relative z-10" /* @sky:slot-end */}>
+        <div className={/* @sky:slot hero-inner-class — the copy column */ "z-10 w-full max-w-2xl" /* @sky:slot-end */}>
         {/* @sky:design hero-copy — headline + subtitle. Freely rewrite copy/markup; keep the search block below untouched. */}
+        {/* Inside the hero-copy zone, so a template that writes its own hero also leaves the floating pictures out. */}
+        <HeroFloats listings={listings} />
+        <HeroTitle text="Discover Amazing Products" className="mb-5 font-display text-4xl font-bold leading-[1.05] text-[var(--hero-pop,#ffe500)] md:text-7xl" />
         <Entrance>
-        <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
-          Discover Amazing Products
-        </h1>
-        <p className="text-subtitle mb-6 max-w-xl mx-auto">
+        <p className="mx-auto mb-8 max-w-md text-base font-medium md:text-lg">
           Browse our curated marketplace and find exactly what you're looking for.
         </p>
         </Entrance>
         {/* @sky:end */}
-        <div className={/* @sky:slot hero-search-class — wrapper of the search box (for example "[&>div]:mx-0 [&>div]:max-w-xl" to align it left) */ "" /* @sky:slot-end */}>
+        <div className={/* @sky:slot hero-search-class — wrapper of the search box (for example "[&>div]:mx-0 [&>div]:max-w-xl" to align it left) */ "[&_input]:rounded-full [&_input]:border-0 [&_input]:bg-white [&_input]:py-3.5 [&_input]:text-neutral-900 [&_input]:shadow-xl" /* @sky:slot-end */}>
         {/* @sky:logic search — DO NOT EDIT (bound to search/page state) */}
         <div className="relative max-w-md mx-auto">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
