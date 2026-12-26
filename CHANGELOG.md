@@ -12,6 +12,9 @@ Each entry says which folders changed and whether you need to act:
 
 ## Unreleased
 
+### Homepage motion
+- Added `src/components/motion/Effects.tsx` (`Entrance`, `Reveal`, `LiftCard`) and used them on the homepage: the hero rises in line by line, sections and product cards rise in on scroll, cards lift on hover. Still for visitors who ask for reduced motion. Action: none; optional site code.
+
 ### Motion and 3D packages
 - Added `motion`, `three` and `@react-three/fiber` (8.x, React 18), with rules for when and how to use them in `AGENTS.md`. Action: none; no page imports them yet, so existing pages build as before. Existing projects can run `pnpm add motion three @react-three/fiber@^8`.
 

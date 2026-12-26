@@ -74,6 +74,8 @@ instead of building a page that will get 401/403.
 `motion` (import from `motion/react`), `three` and `@react-three/fiber` (version 8, React 18) are installed. Use them on the
 homepage when they suit the business or the owner asks; a plain page is better than decoration that slows buying.
 - Default to light motion: a fade or slide as sections appear, a hover lift on cards. One effect per section.
+- Already built, in `src/components/motion/Effects.tsx`: `Entrance` (hero children rise in one by one), `Reveal`
+  (a section rises in on scroll) and `LiftCard` (used by `ListingCard`). Use these before writing new animation.
 - 3D only when the product gains from it (design, tech, games, events) or the owner asks. At most one scene per page.
 - Load 3D with `React.lazy` + `Suspense` in its own file, so `three` is never in the first download. Show a static image or
   gradient as the fallback, and also when WebGL is missing or the screen is small.

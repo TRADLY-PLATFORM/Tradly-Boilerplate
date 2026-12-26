@@ -25,6 +25,7 @@ import TrackList from "../components/TrackList";
 import MediaGrid from "../components/MediaGrid";
 import MediaCard from "../components/MediaCard";
 import PackagesSection from "../components/PackagesSection";
+import { Entrance, LiftCard, Reveal } from "../components/motion/Effects";
 import HomeMarketplaceSections from "@/src/features/home/HomeMarketplaceSections";
 
 /** How far "Near me" looks, in kilometres (Tradly's `max_distance`). */
@@ -41,6 +42,7 @@ function ListingCard({ listing }: { listing: Listing }) {
   const stayQuery = stay.toString();
 
   return (
+    <LiftCard>
     <Link to={`/l/${listing.slug || listing.id}${stayQuery ? `?${stayQuery}` : ""}`} className="block group">
       <div className="card-product">
         {/* Image */}
@@ -102,6 +104,7 @@ function ListingCard({ listing }: { listing: Listing }) {
         </div>
       </div>
     </Link>
+    </LiftCard>
   );
 }
 
@@ -212,12 +215,14 @@ export default function HomePage() {
         {/* @sky:slot-end */}
         <div className={/* @sky:slot hero-inner-class — the copy column */ "relative z-10" /* @sky:slot-end */}>
         {/* @sky:design hero-copy — headline + subtitle. Freely rewrite copy/markup; keep the search block below untouched. */}
+        <Entrance>
         <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
           Discover Amazing Products
         </h1>
         <p className="text-subtitle mb-6 max-w-xl mx-auto">
           Browse our curated marketplace and find exactly what you're looking for.
         </p>
+        </Entrance>
         {/* @sky:end */}
         <div className={/* @sky:slot hero-search-class — wrapper of the search box (for example "[&>div]:mx-0 [&>div]:max-w-xl" to align it left) */ "" /* @sky:slot-end */}>
         {/* @sky:logic search — DO NOT EDIT (bound to search/page state) */}
@@ -242,9 +247,9 @@ export default function HomePage() {
 
       {/* @sky:slot categories — how the categories are shown: tiles by default, a template may use tabs that filter the listings */}
       {/* @sky:component categories — DO NOT REPLACE with hardcoded data; use CategoriesSection which fetches live from the API */}
-      <div className="mb-10">
+      <Reveal className="mb-10">
         <CategoriesSection limit={12} />
-      </div>
+      </Reveal>
       {/* @sky:end */}
       {/* @sky:slot-end */}
 
