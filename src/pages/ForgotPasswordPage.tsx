@@ -5,19 +5,20 @@ import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
 import { ShoppingBag } from "lucide-react";
+import { useContactField } from "@/src/features/auth/useContactField";
 
 export default function ForgotPasswordPage() {
 	const navigate = useNavigate();
 	const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
 
-	const [email, setEmail] = useState("");
+	const { byPhone, field, contact } = useContactField();
 	const [error, setError] = useState("");
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		setError("");
 
-		const result = await forgotPassword({ email });
+		const result = await forgotPassword(contact);
 		if ("error" in result) {
 			setError(
 				(result.error as { error: string }).error ??
@@ -50,7 +51,7 @@ export default function ForgotPasswordPage() {
 						Forgot password
 					</h1>
 					<p className="text-sm text-muted-foreground mb-6">
-						We'll send a reset code to your email.
+						We'll send a reset code to your {byPhone ? "phone" : "email"}.
 					</p>
 
 					{error && (
@@ -63,24 +64,7 @@ export default function ForgotPasswordPage() {
 						onSubmit={handleSubmit}
 						className="space-y-4"
 					>
-						<div className="space-y-1.5">
-							<Label htmlFor="email">
-								Email
-							</Label>
-							<Input
-								id="email"
-								type="email"
-								value={email}
-								onChange={(e) =>
-									setEmail(
-										e.target
-											.value,
-									)
-								}
-								placeholder="you@example.com"
-								required
-							/>
-						</div>
+						{field}
 
 						<Button
 							type="submit"

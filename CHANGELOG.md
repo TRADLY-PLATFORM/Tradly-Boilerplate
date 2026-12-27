@@ -12,6 +12,9 @@ Each entry says which folders changed and whether you need to act:
 
 ## Unreleased
 
+### Phone login
+- A store set to phone login in the Tradly admin (`auth_type` 3) now gets a country code and phone number on sign in, sign up and password reset, instead of email. New: `api/auth-config.ts`, `src/features/auth/useContactField.tsx`. Action: none for email stores.
+
 ### Bright hero and pages from layers
 - The default homepage has a new hero (`components/motion/HeroStage.tsx`: headline word by word, products floating around it) and a bright palette. A layer of type `page` is now shown at `/p/<slug>` and linked in the footer (`about-us` also in the header). Action: none; `pnpm add dompurify` if you copy the page code.
 

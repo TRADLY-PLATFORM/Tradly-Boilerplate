@@ -5,6 +5,7 @@ import { Button } from '@/src/components/ui/button'
 import { Input } from '@/src/components/ui/input'
 import { Label } from '@/src/components/ui/label'
 import { ShoppingBag } from 'lucide-react'
+import { useContactField } from '@/src/features/auth/useContactField'
 
 export default function SignUpPage() {
   const navigate = useNavigate()
@@ -13,7 +14,7 @@ export default function SignUpPage() {
 
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
-  const [email, setEmail] = useState('')
+  const { field, contact } = useContactField()
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
@@ -21,7 +22,7 @@ export default function SignUpPage() {
     e.preventDefault()
     setError('')
 
-    const input = { first_name: firstName, last_name: lastName, email, password, type: 'customer' as const }
+    const input = { first_name: firstName, last_name: lastName, ...contact, password, type: 'customer' as const }
     const result = await signUp(input)
 
     if ('error' in result) {
@@ -67,10 +68,7 @@ export default function SignUpPage() {
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required />
-            </div>
+            {field}
 
             <div className="space-y-1.5">
               <Label htmlFor="password">Password</Label>

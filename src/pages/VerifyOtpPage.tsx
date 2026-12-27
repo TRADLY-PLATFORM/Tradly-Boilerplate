@@ -8,8 +8,10 @@ import { Label } from '@/src/components/ui/label'
 import { ShoppingBag, MailCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { ResendOtpInput } from '@/types/auth.types'
+import { usePhoneLogin } from '@/src/features/auth/useContactField'
 
 export default function VerifyOtpPage() {
+  const byPhone = usePhoneLogin()
   const navigate = useNavigate()
   const location = useLocation()
   const verifyId = useAuthSelector(s => s.verifyId)
@@ -75,7 +77,7 @@ export default function VerifyOtpPage() {
       setError((result.error as { error: string }).error ?? 'Resend failed')
       return
     }
-    setSuccessMsg('New code sent — check your inbox.')
+    setSuccessMsg(byPhone ? 'New code sent to your phone.' : 'New code sent — check your inbox.')
   }
 
   return (
@@ -94,7 +96,7 @@ export default function VerifyOtpPage() {
               <MailCheck className="h-7 w-7 text-coffee-accent" />
             </div>
           </div>
-          <h1 className="font-display text-2xl font-bold text-foreground text-center mb-1">Verify your email</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground text-center mb-1">Verify your {byPhone ? 'phone' : 'email'}</h1>
           <p className="text-sm text-muted-foreground text-center mb-6">Enter the 6-digit code we sent you.</p>
 
           {error && (

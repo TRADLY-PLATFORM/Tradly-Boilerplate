@@ -5,20 +5,21 @@ import { Button } from '@/src/components/ui/button'
 import { Input } from '@/src/components/ui/input'
 import { Label } from '@/src/components/ui/label'
 import { ShoppingBag } from 'lucide-react'
+import { useContactField } from '@/src/features/auth/useContactField'
 
 export default function SignInPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const [signIn, { isLoading }] = useSignInMutation()
 
-  const [email, setEmail] = useState('')
+  const { field, contact } = useContactField()
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
-    const result = await signIn({ email, password, type: 'customer' })
+    const result = await signIn({ ...contact, password, type: 'customer' })
     if ('error' in result) {
       setError((result.error as { error: string }).error ?? 'Sign in failed')
       return
@@ -49,10 +50,7 @@ export default function SignInPage() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required />
-            </div>
+            {field}
 
             <div className="space-y-1.5">
               <Label htmlFor="password">Password</Label>

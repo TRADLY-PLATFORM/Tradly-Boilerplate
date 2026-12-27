@@ -6,8 +6,10 @@ import { Input } from '@/src/components/ui/input'
 import { Label } from '@/src/components/ui/label'
 import { Link } from 'react-router-dom'
 import { ShoppingBag } from 'lucide-react'
+import { usePhoneLogin } from '@/src/features/auth/useContactField'
 
 export default function ResetPasswordPage() {
+  const byPhone = usePhoneLogin()
   const navigate = useNavigate()
   const [setPassword, { isLoading }] = useSetPasswordMutation()
 
@@ -46,7 +48,7 @@ export default function ResetPasswordPage() {
 
         <div className="bg-card border border-border rounded-2xl p-8 shadow-lg">
           <h1 className="font-display text-2xl font-bold text-foreground mb-1">Reset password</h1>
-          <p className="text-sm text-muted-foreground mb-6">Enter the code from your email and choose a new password.</p>
+          <p className="text-sm text-muted-foreground mb-6">Enter the code from your {byPhone ? 'text message' : 'email'} and choose a new password.</p>
 
           {error && (
             <div className="bg-destructive/10 border border-destructive/30 text-destructive rounded-lg px-4 py-3 text-sm mb-5">
